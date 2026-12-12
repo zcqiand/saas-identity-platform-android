@@ -1,6 +1,6 @@
 # SaaS マルチテナント マルチアプリケーション認証プラットフォーム · Android クライアント
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | 日本語
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語
 
 SaaS マルチテナント マルチアプリケーション認証プラットフォームの Android クライアント（`saas-identity-platform-android`）—— システム位置づけの一言（未記入）。
 
