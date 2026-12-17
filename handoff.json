@@ -1,0 +1,521 @@
+{
+  "_schema": "code-suite-handoff v1",
+  "_note": "写书的事实底，非逐字引用源。book 引用该 tag 的终态文件(带 source=)；此清单供作者对账建造顺序。",
+  "project": "saas-identity-platform-android",
+  "tag": "v0.1.0-20261031",
+  "stack": "android",
+  "gate_proof": {
+    "tag": "v0.1.0-20261031",
+    "checked_at": "2026-10-31T07:40:21+00:00",
+    "verified": true,
+    "all_green": true,
+    "method": "gate.py --all",
+    "gate_command": "D:\\qiand-life\\1-projects\\xr-code-suite\\scripts\\gate.py -p saas-identity-platform-android"
+  },
+  "function_tree": [
+    {
+      "fn_id": "M00.F01.I01",
+      "name": "租户列表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F01.I02",
+      "name": "创建租户",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F01.I03",
+      "name": "租户详情",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F01.I04",
+      "name": "更新租户",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F01.I05",
+      "name": "删除租户",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I01",
+      "name": "成员列表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I02",
+      "name": "创建成员",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I03",
+      "name": "成员详情",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I04",
+      "name": "更新成员",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I05",
+      "name": "删除成员",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I06",
+      "name": "邀请成员",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I07",
+      "name": "接受邀请",
+      "type": "接口",
+      "status": "规划"
+    },
+    {
+      "fn_id": "M00.F02.I08",
+      "name": "状态切换",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F03.I01",
+      "name": "角色列表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F03.I02",
+      "name": "创建角色",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F03.I03",
+      "name": "角色详情",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F03.I04",
+      "name": "更新角色",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F03.I05",
+      "name": "删除角色",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F04.I01",
+      "name": "~~权限矩阵绑定~~",
+      "type": "接口",
+      "status": "已废弃"
+    },
+    {
+      "fn_id": "M00.F04.I02",
+      "name": "角色已授权菜单查询",
+      "type": "接口",
+      "status": "开发中"
+    },
+    {
+      "fn_id": "M00.F04.I03",
+      "name": "整批设置角色菜单",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F04.I04",
+      "name": "清空角色菜单",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F05.I01",
+      "name": "列出租户应用",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F05.I02",
+      "name": "订阅应用",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F05.I03",
+      "name": "更新应用订阅",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F05.I04",
+      "name": "移除应用订阅",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I01",
+      "name": "当前用户 whoami",
+      "type": "查询",
+      "status": "开发中"
+    },
+    {
+      "fn_id": "M01.F02.I01",
+      "name": "分配角色",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F03.I01",
+      "name": "列出我的租户成员关系",
+      "type": "查询",
+      "status": "开发中"
+    },
+    {
+      "fn_id": "M01.F03.I02",
+      "name": "切换当前租户",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F04.I01",
+      "name": "密码登录",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F04.I02",
+      "name": "~~失败锁定~~",
+      "type": "接口",
+      "status": "已废弃"
+    },
+    {
+      "fn_id": "M01.F04.I03",
+      "name": "密码登录 UI",
+      "type": "页面",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F04.I04",
+      "name": "~~OIDC Code 换取~~",
+      "type": "接口",
+      "status": "已废弃"
+    },
+    {
+      "fn_id": "M01.F04.I05",
+      "name": "~~refresh token~~",
+      "type": "接口",
+      "status": "已废弃"
+    },
+    {
+      "fn_id": "M01.F04.I06",
+      "name": "登出（本地清理 + 全局 SSO）",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F04.I07",
+      "name": "~~登出（全局 SSO）~~",
+      "type": "接口",
+      "status": "已废弃"
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "name": "OAuth 应用列表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "name": "创建 OAuth 应用",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I03",
+      "name": "OAuth 应用详情",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I04",
+      "name": "更新 OAuth 应用",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I05",
+      "name": "删除 OAuth 应用",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I06",
+      "name": "公共 client 元数据",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F02.I01",
+      "name": "启用/停用应用",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F03.I01",
+      "name": "授权码签发",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F03.I02",
+      "name": "OIDC token 端点（双 grant）",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I01",
+      "name": "菜单列表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I02",
+      "name": "创建菜单",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I03",
+      "name": "菜单详情",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I04",
+      "name": "更新菜单",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I05",
+      "name": "删除菜单",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I06",
+      "name": "同级排序",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I07",
+      "name": "切换父级",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I08",
+      "name": "当前用户有效菜单",
+      "type": "查询",
+      "status": "规划"
+    }
+  ],
+  "trace": [
+    {
+      "fn_id": "M00.F01",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/AdminTenantsViewModelTest.kt::load failure keeps empty and retryable()",
+        "src/test/kotlin/io/xr/harness/ui/AdminTenantsViewModelTest.kt::load populates tenants without paging()",
+        "src/test/kotlin/io/xr/harness/ui/AdminTenantsViewModelTest.kt::create appends row in place without reload()",
+        "src/test/kotlin/io/xr/harness/ui/AdminTenantsViewModelTest.kt::delete removes row in place()",
+        "src/test/kotlin/io/xr/harness/ui/AdminTenantsViewModelTest.kt::create conflict keeps list and retryable()",
+        "src/test/kotlin/io/xr/harness/ui/AdminTenantsViewModelTest.kt::update replaces row in place()",
+        "src/test/kotlin/io/xr/harness/ui/AdminTenantsViewModelTest.kt::update status uses string enum()"
+      ]
+    },
+    {
+      "fn_id": "M00.F02",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::invite maps nested view to flat row()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::create appends row to list()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::refresh replaces row with authoritative state()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::change status replaces row both ways()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::flat row maps nested view or fails fast on unmappable status()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::remove deletes row without response body()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::update replaces row in place()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::lifecycle ops without tenant fail fast()"
+      ]
+    },
+    {
+      "fn_id": "M00.F03",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::load populates roles()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::set status replaces row both ways()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::create appends row to list()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::refresh replaces row with authoritative state()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::remove deletes row without response body()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::update replaces row in place()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::failure seam keeps list and reports retryable()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::lifecycle ops without tenant fail fast()"
+      ]
+    },
+    {
+      "fn_id": "M00.F04",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::save grants sends full replacement and keeps response()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::clear grants empties grant in place()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::clear grants without tenant keeps stale grants untouched()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::grant ops without tenant fail fast()",
+        "src/test/kotlin/io/xr/harness/ui/RolesViewModelTest.kt::load grants populates grant aggregates()"
+      ]
+    },
+    {
+      "fn_id": "M00.F05",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/TenantApplicationsViewModelTest.kt::subscribe appends row and carries expire time()",
+        "src/test/kotlin/io/xr/harness/ui/TenantApplicationsViewModelTest.kt::remove deletes row by client id()",
+        "src/test/kotlin/io/xr/harness/ui/TenantApplicationsViewModelTest.kt::subscribe without expire time sends null()",
+        "src/test/kotlin/io/xr/harness/ui/TenantApplicationsViewModelTest.kt::load populates applications()",
+        "src/test/kotlin/io/xr/harness/ui/TenantApplicationsViewModelTest.kt::update replaces row in place()",
+        "src/test/kotlin/io/xr/harness/ui/TenantApplicationsViewModelTest.kt::failure seam keeps list and reports retryable()",
+        "src/test/kotlin/io/xr/harness/ui/TenantApplicationsViewModelTest.kt::lifecycle ops without tenant fail fast()"
+      ]
+    },
+    {
+      "fn_id": "M01.F01",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::restore with valid token and whoami stays ready and publishes user()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::restore without session skips whoami()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::restore with invalid session clears to needsLogin()"
+      ]
+    },
+    {
+      "fn_id": "M01.F02",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::load success populates members and roles()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::load without current tenant fails fast and never calls seams()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::load network failure keeps state and reports()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::assign 403 failure keeps list and reports retryable()",
+        "src/test/kotlin/io/xr/harness/ui/MembersViewModelTest.kt::assign success replaces row with authoritative read back()"
+      ]
+    },
+    {
+      "fn_id": "M01.F03",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptOAuthToken records expiresAt from expiresIn()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptOAuthToken swaps pair and aligns tenant()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptOAuthToken rejects empty access keeping old pair()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptTenant switches current tenant in place()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptTenant records switch expiresAt()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptOAuthToken rejects when not logged in()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::switch tenant failure shows failed phase and keeps session untouched()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::switch tenant success adopts tenant refetches user and returns true()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::loadTenants populates tenant list()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::loadTenants failure yields empty list without crashing()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::switch tenant seam throwing maps to unreachable failure()"
+      ]
+    },
+    {
+      "fn_id": "M01.F04",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/app/EncryptedTokenStoreTest.kt::clear saves wipe keys entirely()",
+        "src/test/kotlin/io/xr/harness/app/EncryptedTokenStoreTest.kt::tampered ciphertext fails closed to null()",
+        "src/test/kotlin/io/xr/harness/app/EncryptedTokenStoreTest.kt::save stores ciphertext and round-trips plaintext()",
+        "src/test/kotlin/io/xr/harness/app/EncryptedTokenStoreTest.kt::ciphertext differs from plaintext for realistic token()",
+        "src/test/kotlin/io/xr/harness/app/EncryptedTokenStoreTest.kt::access and refresh persist independently()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::clearSession wipes tokens too and returns to needsLogin()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptLogin persists session and tokens and moves to ready()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::clearConfig returns to needsSetup()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::saveConfig blank baseUrl fails fast()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::clearSession wipes expiresAt()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::saveConfig blank clientId fails fast and persists nothing()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::saveConfig persists and state becomes needsLogin()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::adoptLogin with null tenant yields ready without tenant()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::fresh store needs setup()",
+        "src/test/kotlin/io/xr/harness/core/SessionStoreTest.kt::ready state requires token()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::reconfigure clears config back to needsSetup()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::blank username short-circuits without calling seam()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::seam throwing unexpected maps to unreachable failure()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::logout clears tenants too()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::seam throwing AuthError maps to failed phase()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::login failure lands in failed phase and stays needsLogin()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::login success adopts session with tokens and returns true()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::clientId unconfigured fails fast without calling seam()",
+        "src/test/kotlin/io/xr/harness/ui/AuthViewModelTest.kt::logout clears session tokens and user()"
+      ]
+    },
+    {
+      "fn_id": "M04.F01",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::load failure keeps empty and retryable()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::delete failure keeps row and retryable()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::create appends row in place without reload()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::update failure keeps row and retryable()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::load populates clients without paging()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::delete removes row in place()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::update replaces row in place()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::create failure keeps list and retryable()"
+      ]
+    },
+    {
+      "fn_id": "M04.F02",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::setStatus enable passes one and replaces row()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::setStatus disable replaces row in place without reload()",
+        "src/test/kotlin/io/xr/harness/ui/AdminClientsViewModelTest.kt::setStatus failure keeps row and retryable()"
+      ]
+    },
+    {
+      "fn_id": "M04.F03",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::exchange without code fails fast and never calls seam()",
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::authorize records code and echoed state()",
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::exchange success adopts token pair()",
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::exchange failure is retryable keeping old session()",
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::exchange records expiresAt in store()",
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::authorize state mismatch drops code and blocks exchange()",
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::refresh rotates token pair()",
+        "src/test/kotlin/io/xr/harness/ui/OAuthViewModelTest.kt::refresh without refresh token fails fast()"
+      ]
+    },
+    {
+      "fn_id": "M04.F04",
+      "tests": [
+        "src/test/kotlin/io/xr/harness/core/MenuTreeTest.kt::empty list yields empty tree()",
+        "src/test/kotlin/io/xr/harness/core/MenuTreeTest.kt::null parent (wire-omitted root) hangs at root()",
+        "src/test/kotlin/io/xr/harness/core/MenuTreeTest.kt::children nest under parent and sort by sortOrder then title()",
+        "src/test/kotlin/io/xr/harness/core/MenuTreeTest.kt::zero-uuid parent and orphan both hang at root()",
+        "src/test/kotlin/io/xr/harness/core/MenuTreeTest.kt::grandchildren nest recursively()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::ops before load fail with no-client message()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::op failure leaves list untouched and reports()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::tree exposes nested nodes()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::move replaces row with server-returned parent()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::load failure reports and keeps menus empty()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::reorder re-sorts sortOrder locally ignoring server response()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::delete removes row in place()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::load stores clientId and menus()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::create appends row in place()",
+        "src/test/kotlin/io/xr/harness/ui/MenusViewModelTest.kt::update replaces row in place by id()"
+      ]
+    }
+  ],
+  "source_index": []
+}

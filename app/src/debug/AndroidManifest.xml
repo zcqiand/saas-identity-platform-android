@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- dev 基址是 http://10.0.2.2:<port>（模拟器回环），targetSdk 28+ 默认禁明文；
+     只在 debug 态放行，prod 走 https 不受影响（2026-11-27 模拟器首跑补件，双仓同修） -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application android:usesCleartextTraffic="true" />
+
+</manifest>
