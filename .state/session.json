@@ -1,16 +1,14 @@
 {
   "schema": 1,
   "project": "saas-identity-platform-android",
-  "current_task": "六语镜像波收官（9f25861）+ erp/crm 剔除消费端回放（AdminClientsViewModelTest 桩换真两应用，门 L0-L5 exit 0）；phase=red 待人跑 phase.py --to green --force（纯测试桩替换无红灯证据，ADR-0044 人批分支）",
+  "current_task": "六语镜像波收官（9f25861）+ erp/crm 剔除消费端回放（AdminClientsViewModelTest 桩换真两应用，门 L0-L5 exit 0）",
   "done": [
     "脚手架生成，门禁全绿",
     "2026-12-27 六语 UI 镜像波：Locale.kt + Messages.kt + LocaleStore.kt（saas.locale 自愈持久层）+ LocaleController.kt + LanguageSwitcher.kt（紧凑 Row + DropdownMenu 六语）；MainActivity 登录/配置翻译；I18nTest 10 测；gate L0-L5 全绿（L1 208.3s/L3 1024.2s/L4 463.4s）",
     "2026-12-28 erp/crm 剔除回放：AdminClientsViewModelTest.kt fake-seam 桩 erp(…112)/crm(…113)→lab-management(…111)/saas-console(…114)，修改目标与「其他行不动」对照换锚，改名串同步；目标测试 BUILD SUCCESSFUL + 全门 L0-L5 exit 0（ktfmtFormat 后 L1 过）"
   ],
   "next": "等用户点头 commit/push；suite gitlink 随批推进",
-  "open_questions": [
-    "phase lock：测试桩替换属纯测试修正、测试直接绿无红灯证据——需人交互式跑 python scripts/phase.py -p saas-identity-platform-android --to green --force 出绿"
-  ],
+  "open_questions": [],
   "dont": [
     "不要改 .harness/stack.json 让门变松",
     "不要给 skip 的测试挂功能 ID"
