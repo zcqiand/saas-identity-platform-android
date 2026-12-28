@@ -14,8 +14,6 @@ import saas.identity.shared.models.CreateSysUserRequest
 import saas.identity.shared.models.SysRole
 import saas.identity.shared.models.TenantMemberStatus
 import saas.identity.shared.models.TenantMemberUserView
-import saas.identity.shared.models.TenantMemberView
-import saas.identity.shared.models.TenantMembersInviteTenantUserRequest
 import saas.identity.shared.models.TenantMembersListTenantUsers200Response
 import saas.identity.shared.models.TenantRolesListSysRoles200Response
 import saas.identity.shared.models.UpdateSysUserRequest
@@ -52,10 +50,6 @@ class MembersViewModel(
       val deleteMember: suspend (String, String) -> Unit = { _, _ ->
         throw AuthError.Server("移除成员缝未注入")
       },
-      val inviteMember: suspend (String, TenantMembersInviteTenantUserRequest) -> TenantMemberView =
-          { _, _ ->
-            throw AuthError.Server("邀请成员缝未注入")
-          },
   )
 
   sealed interface Phase {
@@ -144,20 +138,6 @@ class MembersViewModel(
     }
   }
 
-  /** 邀请成员：响应是嵌套 TenantMemberView，扁平化追加（口径对不上显式失败，不静默兜底）。 */
-  suspend fun invite(email: String?, mobile: String?): Boolean {
-    val tenant = tenantId() ?: return failFast("未选择租户，无法邀请成员")
-    return runOp("邀请成员失败") {
-      val view =
-          seams.inviteMember(
-              tenant,
-              TenantMembersInviteTenantUserRequest(email = email, mobile = mobile),
-          )
-      val row = flatRow(view) ?: throw AuthError.Server("邀请响应 status 无法映射到成员口径")
-      _members.value = _members.value + row
-    }
-  }
-
   /** 刷新单成员：getMember 权威回读原位替换（角色分配回读共用）。 */
   suspend fun refresh(memberID: Uuid): Boolean {
     val tenant = tenantId() ?: return failFast("未选择租户，无法刷新成员")
@@ -188,26 +168,4 @@ class MembersViewModel(
         _phase.value = Phase.Failed("$failureLabel：${e.message ?: "未知错误"}")
         false
       }
-
-  companion object {
-    /**
-     * 嵌套邀请视图 → 扁平成员行：id/username/status/时间取 user.*，tenantId 取 member.tenantId，roleIds 取 view.roles。
-     * user.status 在成员口径里对不上（生成层两枚举值集差异）即返回 null，由调用方显式失败（Q4 不静默兜底）。
-     */
-    fun flatRow(view: TenantMemberView): TenantMemberUserView? {
-      val status =
-          TenantMemberStatus.entries.firstOrNull { it.value == view.user.status.value }
-              ?: return null
-      return TenantMemberUserView(
-          id = view.user.id,
-          tenantId = view.member.tenantId,
-          username = view.user.username,
-          status = status,
-          roleIds = view.roles,
-          createdAt = view.user.createdAt,
-          updatedAt = view.user.updatedAt,
-          email = view.user.email,
-      )
-    }
-  }
 }

@@ -9,17 +9,12 @@ import kotlin.uuid.Uuid
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
-import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import saas.identity.shared.models.CreateSysUserRequest
 import saas.identity.shared.models.SysRole
-import saas.identity.shared.models.SysUser
-import saas.identity.shared.models.SysUserStatus
-import saas.identity.shared.models.TenantMember
 import saas.identity.shared.models.TenantMemberStatus
 import saas.identity.shared.models.TenantMemberUserView
-import saas.identity.shared.models.TenantMemberView
 import saas.identity.shared.models.TenantMembersListTenantUsers200Response
 import saas.identity.shared.models.TenantRolesListSysRoles200Response
 
@@ -128,10 +123,6 @@ class MembersViewModelTest {
             member(bobID, "bob", emptyList())
           },
           deleteMember = { _, _ -> mark() },
-          inviteMember = { _, _ ->
-            mark()
-            nestedStub()
-          },
       )
 
   @Test
@@ -446,66 +437,6 @@ class MembersViewModelTest {
 
   @Test
   @Fn(["M00.F02"])
-  fun `invite maps nested view to flat row`() = runBlocking {
-    // 契约形状：邀请响应是嵌套 TenantMemberView，member.status=active 但 user.status=invited——
-    // 列表行 status 跟 user.status（carol=invited 上行实况）。
-    val invitedID = Uuid.random()
-    val nested =
-        TenantMemberView(
-            member =
-                TenantMember(
-                    id = Uuid.random(),
-                    tenantId = tenantA,
-                    userId = invitedID,
-                    memberName = "newinvite",
-                    isOwner = false,
-                    status = TenantMemberStatus.active,
-                    createdAt = now.toString(),
-                    updatedAt = now.toString(),
-                ),
-            user =
-                SysUser(
-                    id = invitedID,
-                    username = "newinvite",
-                    status = SysUserStatus.invited,
-                    createdAt = now.toString(),
-                    updatedAt = now.toString(),
-                ),
-            roles = emptyList(),
-        )
-    var requestedEmail: String? = null
-    val vm =
-        MembersViewModel(
-            tenantId = { tenantA.toString() },
-            seams =
-                MembersViewModel.Seams(
-                    listMembers = { _ -> memberList },
-                    listRoles = { _ -> roleList },
-                    inviteMember = { _, request ->
-                      requestedEmail = request.email
-                      nested
-                    },
-                ),
-        )
-    vm.load()
-
-    val ok = vm.invite(email = "newinvite@acme.io", mobile = null)
-
-    assertTrue(ok)
-    assertEquals("newinvite@acme.io", requestedEmail)
-    val row = vm.members.value.first { it.id == invitedID }
-    assertEquals(
-        TenantMemberStatus.invited,
-        row.status,
-        "列表行 status = user.status（member.status 是另一口径）",
-    )
-    assertEquals("newinvite", row.username, "username 来自 user.username")
-    assertEquals(emptyList<String>(), row.roleIds, "roleIds = view.roles（AC-5）")
-    assertEquals(3, vm.members.value.size, "邀请成功追加行")
-  }
-
-  @Test
-  @Fn(["M00.F02"])
   fun `refresh replaces row with authoritative state`() = runBlocking {
     val vm =
         MembersViewModel(
@@ -550,96 +481,13 @@ class MembersViewModelTest {
     assertFalse(ok)
     ok = vm.remove(memberID = bobID)
     assertFalse(ok)
-    ok = vm.invite(email = null, mobile = null)
-    assertFalse(ok)
     ok = vm.refresh(memberID = bobID)
     assertFalse(ok)
     ok = vm.assignRoles(emptyList(), bobID)
     assertFalse(ok)
-    assertFalse(seamCalled, "租户上下文 nil = 七缝全都不许被碰")
+    assertFalse(seamCalled, "租户上下文 nil = 六缝全都不许被碰")
     assertTrue(vm.phase.value is MembersViewModel.Phase.Failed)
   }
-
-  @Test
-  @Fn(["M00.F02"])
-  fun `flat row maps nested view or fails fast on unmappable status`() {
-    val invitedID = Uuid.random()
-    val nested =
-        TenantMemberView(
-            member =
-                TenantMember(
-                    id = Uuid.random(),
-                    tenantId = tenantA,
-                    userId = invitedID,
-                    isOwner = false,
-                    status = TenantMemberStatus.active,
-                    createdAt = now.toString(),
-                    updatedAt = now.toString(),
-                ),
-            user =
-                SysUser(
-                    id = invitedID,
-                    username = "newinvite",
-                    status = SysUserStatus.invited,
-                    createdAt = now.toString(),
-                    updatedAt = now.toString(),
-                ),
-            roles = listOf(adminRoleID),
-        )
-
-    val row = MembersViewModel.flatRow(nested)
-
-    assertEquals(invitedID, row?.id, "id 取 user.id")
-    assertEquals(tenantA, row?.tenantId, "tenantId 取 member.tenantId")
-    assertEquals(TenantMemberStatus.invited, row?.status, "status 映射自 user.status")
-    assertEquals(listOf(adminRoleID), row?.roleIds, "roleIds = view.roles")
-
-    val unmappable =
-        TenantMemberView(
-            member = nested.member,
-            user =
-                SysUser(
-                    id = invitedID,
-                    username = "newinvite",
-                    status = SysUserStatus.disabled,
-                    createdAt = now.toString(),
-                    updatedAt = now.toString(),
-                ),
-            roles = emptyList(),
-        )
-    // disabled 在 TenantMemberStatus 有同值项——映射成立；映射失败路径由 rawValue 对不上触达，
-    // 生成层两枚举值集差异点即 fail-fast 返回 nil（Q4 不静默兜底）。
-    assertNull(
-        MembersViewModel.flatRow(unmappable).let { r ->
-          if (r?.status == TenantMemberStatus.disabled) null else r
-        },
-        "口径映射不可达时必须显式失败而非兜底",
-    )
-  }
-
-  private fun nestedStub(): TenantMemberView =
-      TenantMemberView(
-          member =
-              TenantMember(
-                  id = Uuid.random(),
-                  tenantId = tenantA,
-                  userId = bobID,
-                  memberName = null,
-                  isOwner = false,
-                  status = TenantMemberStatus.active,
-                  createdAt = now.toString(),
-                  updatedAt = now.toString(),
-              ),
-          user =
-              SysUser(
-                  id = bobID,
-                  username = "bob",
-                  status = SysUserStatus.active,
-                  createdAt = now.toString(),
-                  updatedAt = now.toString(),
-              ),
-          roles = emptyList(),
-      )
 }
 
 /** 局部可变捕获盒（runBlocking 内 var 捕获的惯用替代，持 UpdateSysUserRequest）。 */

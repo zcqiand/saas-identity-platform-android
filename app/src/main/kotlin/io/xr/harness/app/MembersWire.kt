@@ -13,15 +13,13 @@ import saas.identity.shared.models.CreateSysUserRequest
 import saas.identity.shared.models.SetTenantMemberRolesRequest
 import saas.identity.shared.models.TenantMemberStatus
 import saas.identity.shared.models.TenantMemberUserView
-import saas.identity.shared.models.TenantMemberView
 import saas.identity.shared.models.TenantMembersChangeTenantUserStatusRequest
-import saas.identity.shared.models.TenantMembersInviteTenantUserRequest
 import saas.identity.shared.models.TenantMembersListTenantUsers200Response
 import saas.identity.shared.models.TenantRolesListSysRoles200Response
 import saas.identity.shared.models.UpdateSysUserRequest
 
 /**
- * 成员管理 9 缝（swift MembersViewModel.Seams 同位，M01.F02 + M00.F02）：唯一摸 TenantMembersApi/TenantRolesApi
+ * 成员管理 8 缝（swift MembersViewModel.Seams 同位，M01.F02 + M00.F02）：唯一摸 TenantMembersApi/TenantRolesApi
  * 的地方。 租户/成员 id 字符串寻址；list 不传分页（nil 全量）； 非 2xx 手解（生成 client 不抛）→ mapHttpError 抛出；传输异常归一
  * Unreachable（guard 统一护栏，AdminClientsWire 同构）。
  */
@@ -46,9 +44,6 @@ fun membersSeams(
         guard { statusCall(store, tokens, tenantId, userId, status) }
       },
       deleteMember = { tenantId, userId -> guard { deleteCall(store, tokens, tenantId, userId) } },
-      inviteMember = { tenantId, request ->
-        guard { inviteCall(store, tokens, tenantId, request) }
-      },
   )
 }
 
@@ -159,17 +154,6 @@ private suspend fun deleteCall(
     userId: String,
 ) {
   val resp = callMembers(store, tokens).tenantMembersDeleteTenantUser(tenantId, userId)
-  requireOk(resp)
-  return resp.body()
-}
-
-private suspend fun inviteCall(
-    store: SessionStore,
-    tokens: TokenHolder,
-    tenantId: String,
-    request: TenantMembersInviteTenantUserRequest,
-): TenantMemberView {
-  val resp = callMembers(store, tokens).tenantMembersInviteTenantUser(tenantId, request)
   requireOk(resp)
   return resp.body()
 }

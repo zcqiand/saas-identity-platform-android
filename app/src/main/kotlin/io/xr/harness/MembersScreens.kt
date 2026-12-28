@@ -37,7 +37,7 @@ import saas.identity.shared.models.TenantMemberUserView
 
 /**
  * 成员管理屏（swift MembersAdminView 同构，M01.F02 + M00.F02）：成员行（角色分配/编辑/挂起恢复/删除）+ 新建行（email 后端必填 REQ-009
- * Q1）+ 邀请行（嵌套视图扁平化追加）。 对话框族在 MembersDialogs.kt；数据面全在 MembersViewModel。
+ * Q1）。 对话框族在 MembersDialogs.kt；数据面全在 MembersViewModel。
  */
 @Composable
 fun MembersScreen(onBack: () -> Unit, store: SessionStore, tokens: TokenHolder) {
@@ -75,13 +75,6 @@ fun MembersScreen(onBack: () -> Unit, store: SessionStore, tokens: TokenHolder) 
         onCreate = { u, p, e, onDone ->
           scope.launch {
             if (vm.create(username = u, password = p, email = e.ifBlank { null }, mobile = null)) {
-              onDone()
-            }
-          }
-        },
-        onInvite = { e, onDone ->
-          scope.launch {
-            if (vm.invite(email = e.ifBlank { null }, mobile = null)) {
               onDone()
             }
           }
@@ -234,17 +227,15 @@ private fun statusLabel(status: TenantMemberStatus): String =
       TenantMemberStatus.disabled -> "已停用"
     }
 
-/** 控制段：新建行 + 邀请行 + 操作失败红字（输入各自局部持有，成功经 onDone 清空）。 */
+/** 控制段：新建行 + 操作失败红字（输入各自局部持有，成功经 onDone 清空）。 */
 @Composable
 private fun MembersControlsSection(
     busy: Boolean,
     failedMessage: String?,
     onCreate: (username: String, password: String, email: String, onDone: () -> Unit) -> Unit,
-    onInvite: (email: String, onDone: () -> Unit) -> Unit,
 ) {
   Column(modifier = Modifier.fillMaxWidth()) {
     MembersCreateRow(busy = busy, onCreate = onCreate)
-    MembersInviteRow(busy = busy, onInvite = onInvite)
     failedMessage?.let {
       Spacer(modifier = Modifier.height(8.dp))
       Text(text = it, color = MaterialTheme.colorScheme.error)
@@ -294,30 +285,6 @@ private fun MembersCreateRow(
         enabled = !busy && username.isNotBlank() && password.isNotBlank() && email.isNotBlank(),
     ) {
       Text(text = "新建")
-    }
-  }
-}
-
-/** 邀请行：被邀邮箱输入 + 邀请（响应为嵌套视图，VM 扁平化）。 */
-@Composable
-private fun MembersInviteRow(
-    busy: Boolean,
-    onInvite: (email: String, onDone: () -> Unit) -> Unit,
-) {
-  var inviteEmail by remember { mutableStateOf("") }
-  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    OutlinedTextField(
-        value = inviteEmail,
-        onValueChange = { inviteEmail = it },
-        label = { Text(text = "被邀邮箱") },
-        modifier = Modifier.weight(1f),
-        singleLine = true,
-    )
-    Button(
-        onClick = { onInvite(inviteEmail) { inviteEmail = "" } },
-        enabled = !busy && inviteEmail.isNotBlank(),
-    ) {
-      Text(text = "邀请")
     }
   }
 }
