@@ -34,8 +34,8 @@ import kotlinx.serialization.Contextual
  * @param clientId 
  * @param redirectUri 
  * @param responseType 
- * @param state 
  * @param scope 
+ * @param state 
  */
 @Serializable
 
@@ -50,11 +50,11 @@ data class AuthorizeCodeRequest (
     @SerialName(value = "responseType")
     val responseType: AuthorizeCodeRequest.ResponseType,
 
-    @SerialName(value = "state")
-    val state: kotlin.String,
-
     @SerialName(value = "scope")
-    val scope: kotlin.String? = null
+    val scope: kotlin.String,
+
+    @SerialName(value = "state")
+    val state: kotlin.String
 
 ) {
 

@@ -44,7 +44,7 @@ data class CreateSysUserRequest (
     val username: kotlin.String,
 
     @SerialName(value = "password")
-    val password: kotlin.String,
+    val password: kotlin.String? = null,
 
     @SerialName(value = "email")
     val email: kotlin.String? = null,

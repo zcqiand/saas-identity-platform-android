@@ -28,9 +28,7 @@ import saas.identity.shared.models.ErrorResponse
 import saas.identity.shared.models.SetTenantMemberRolesRequest
 import saas.identity.shared.models.TenantMemberStatus
 import saas.identity.shared.models.TenantMemberUserView
-import saas.identity.shared.models.TenantMemberView
 import saas.identity.shared.models.TenantMembersChangeTenantUserStatusRequest
-import saas.identity.shared.models.TenantMembersInviteTenantUserRequest
 import saas.identity.shared.models.TenantMembersListTenantUsers200Response
 import saas.identity.shared.models.UpdateSysUserRequest
 
@@ -217,40 +215,6 @@ import io.ktor.http.ParametersBuilder
             )
 
             return request(
-            localVariableConfig,
-            localVariableBody,
-            localVariableAuthNames
-            ).wrap()
-            }
-
-        /**
-        * POST /api/v1/tenants/{tenantId}/members/invitations
-        * 
-        * 
-         * @param tenantId  
-         * @param tenantMembersInviteTenantUserRequest  
-         * @return TenantMemberView
-        */
-            @Suppress("UNCHECKED_CAST")
-        open suspend fun tenantMembersInviteTenantUser(tenantId: kotlin.String, tenantMembersInviteTenantUserRequest: TenantMembersInviteTenantUserRequest): HttpResponse<TenantMemberView> {
-
-            val localVariableAuthNames = listOf<String>()
-
-            val localVariableBody = tenantMembersInviteTenantUserRequest
-
-            val localVariableQuery = mutableMapOf<String, List<String>>()
-
-            val localVariableHeaders = mutableMapOf<String, String>()
-
-            val localVariableConfig = RequestConfig<kotlin.Any?>(
-            RequestMethod.POST,
-            "/api/v1/tenants/{tenantId}/members/invitations".replace("{" + "tenantId" + "}", "$tenantId"),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = false,
-            )
-
-            return jsonRequest(
             localVariableConfig,
             localVariableBody,
             localVariableAuthNames

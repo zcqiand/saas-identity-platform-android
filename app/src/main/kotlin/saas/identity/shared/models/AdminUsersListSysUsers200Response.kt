@@ -23,6 +23,7 @@
 
 package saas.identity.shared.models
 
+import saas.identity.shared.models.SysUser
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -31,18 +32,28 @@ import kotlinx.serialization.Contextual
 /**
  * 
  *
- * @param email 
- * @param mobile 
+ * @param items 
+ * @param page 页码，0 基（Spring Data Pageable）：首页 page=0。
+ * @param pageSize 每页条数。
+ * @param total 
  */
 @Serializable
 
-data class TenantMembersInviteTenantUserRequest (
+data class AdminUsersListSysUsers200Response (
 
-    @SerialName(value = "email")
-    val email: kotlin.String? = null,
+    @SerialName(value = "items")
+    val items: kotlin.collections.List<SysUser>,
 
-    @SerialName(value = "mobile")
-    val mobile: kotlin.String? = null
+    /* 页码，0 基（Spring Data Pageable）：首页 page=0。 */
+    @SerialName(value = "page")
+    val page: kotlin.Int,
+
+    /* 每页条数。 */
+    @SerialName(value = "pageSize")
+    val pageSize: kotlin.Int,
+
+    @SerialName(value = "total")
+    val total: kotlin.Long
 
 ) {
 
