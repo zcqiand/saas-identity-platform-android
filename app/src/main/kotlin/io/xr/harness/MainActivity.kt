@@ -42,6 +42,11 @@ import io.xr.harness.core.SessionState
 import io.xr.harness.core.SessionStore
 import io.xr.harness.core.TokenHolder
 import io.xr.harness.core.WhoamiUser
+import io.xr.harness.i18n.LanguageSwitcher
+import io.xr.harness.i18n.Locale
+import io.xr.harness.i18n.LocaleController
+import io.xr.harness.i18n.LocaleStore
+import io.xr.harness.i18n.translate
 import io.xr.harness.ui.AuthPhase
 import io.xr.harness.ui.AuthViewModel
 import kotlinx.coroutines.launch
@@ -71,6 +76,7 @@ fun AppRoot() {
     }
   }
   val store = remember { SessionStore(prefsStore, tokenStore) }
+  val localeController = remember { LocaleController(LocaleStore(prefsStore)) }
   val scope = rememberCoroutineScope()
   val vm = remember {
     AuthViewModel(
@@ -99,6 +105,7 @@ fun AppRoot() {
   when (val s = session) {
     is SessionState.NeedsSetup ->
         ConfigScreen(
+            locale = localeController.locale,
             onSave = { baseUrl, clientId ->
               store.saveConfig(baseUrl, clientId)
               vm.refreshSession()
@@ -108,6 +115,7 @@ fun AppRoot() {
         LoginScreen(
             vm = vm,
             onReconfigure = { vm.reconfigure() },
+            localeController = localeController,
         )
     is SessionState.Ready ->
         if (showMenus) {
@@ -146,7 +154,7 @@ fun AppRoot() {
 }
 
 @Composable
-fun ConfigScreen(onSave: (String, String) -> Unit) {
+fun ConfigScreen(locale: Locale, onSave: (String, String) -> Unit) {
   var baseUrl by remember { mutableStateOf("") }
   var clientId by remember { mutableStateOf("") }
   var error by remember { mutableStateOf<String?>(null) }
@@ -155,12 +163,12 @@ fun ConfigScreen(onSave: (String, String) -> Unit) {
       modifier = Modifier.fillMaxSize().padding(24.dp),
       verticalArrangement = Arrangement.Center,
   ) {
-    Text(text = "配置", style = MaterialTheme.typography.headlineMedium)
+    Text(text = translate(locale, "config.title"), style = MaterialTheme.typography.headlineMedium)
     Spacer(modifier = Modifier.height(16.dp))
     OutlinedTextField(
         value = baseUrl,
         onValueChange = { baseUrl = it },
-        label = { Text(text = "API 地址") },
+        label = { Text(text = translate(locale, "config.baseUrl")) },
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
     )
@@ -168,7 +176,7 @@ fun ConfigScreen(onSave: (String, String) -> Unit) {
     OutlinedTextField(
         value = clientId,
         onValueChange = { clientId = it },
-        label = { Text(text = "clientId") },
+        label = { Text(text = translate(locale, "config.clientId")) },
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
     )
@@ -188,16 +196,17 @@ fun ConfigScreen(onSave: (String, String) -> Unit) {
         enabled = baseUrl.isNotBlank() && clientId.isNotBlank(),
         modifier = Modifier.fillMaxWidth(),
     ) {
-      Text(text = "保存")
+      Text(text = translate(locale, "config.save"))
     }
   }
 }
 
 // @entry M01.F04.I03 — 登录页本体（swift LoginPage 同构，用户从这里进入系统）
 @Composable
-fun LoginScreen(vm: AuthViewModel, onReconfigure: () -> Unit) {
+fun LoginScreen(vm: AuthViewModel, onReconfigure: () -> Unit, localeController: LocaleController) {
   val scope = rememberCoroutineScope()
   val phase by vm.phase.collectAsState()
+  val locale = localeController.locale
   var username by remember { mutableStateOf("") }
   var password by remember { mutableStateOf("") }
   val busy = phase is AuthPhase.Busy
@@ -206,12 +215,12 @@ fun LoginScreen(vm: AuthViewModel, onReconfigure: () -> Unit) {
       modifier = Modifier.fillMaxSize().padding(24.dp),
       verticalArrangement = Arrangement.Center,
   ) {
-    Text(text = "登录", style = MaterialTheme.typography.headlineMedium)
+    Text(text = translate(locale, "login.title"), style = MaterialTheme.typography.headlineMedium)
     Spacer(modifier = Modifier.height(16.dp))
     OutlinedTextField(
         value = username,
         onValueChange = { username = it },
-        label = { Text(text = "用户名") },
+        label = { Text(text = translate(locale, "login.username")) },
         enabled = !busy,
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
@@ -220,7 +229,7 @@ fun LoginScreen(vm: AuthViewModel, onReconfigure: () -> Unit) {
     OutlinedTextField(
         value = password,
         onValueChange = { password = it },
-        label = { Text(text = "密码") },
+        label = { Text(text = translate(locale, "login.password")) },
         enabled = !busy,
         visualTransformation = PasswordVisualTransformation(),
         modifier = Modifier.fillMaxWidth(),
@@ -236,9 +245,17 @@ fun LoginScreen(vm: AuthViewModel, onReconfigure: () -> Unit) {
         enabled = !busy && username.isNotBlank() && password.isNotBlank(),
         modifier = Modifier.fillMaxWidth(),
     ) {
-      Text(text = if (busy) "登录中…" else "登录")
+      Text(
+          text =
+              if (busy) translate(locale, "login.submitting")
+              else translate(locale, "login.submit"),
+      )
     }
-    TextButton(onClick = onReconfigure, enabled = !busy) { Text(text = "重新配置") }
+    TextButton(onClick = onReconfigure, enabled = !busy) {
+      Text(text = translate(locale, "login.reconfigure"))
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    LanguageSwitcher(locale = locale, onSelect = localeController::select)
   }
 }
 
