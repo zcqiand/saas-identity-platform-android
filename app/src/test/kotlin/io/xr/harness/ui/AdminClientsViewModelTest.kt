@@ -23,8 +23,10 @@ import saas.identity.shared.models.UpdateOAuthClientRequest
  */
 class AdminClientsViewModelTest {
 
-  private val erpId = Uuid.parse("11111111-1111-1111-1111-111111111112")
-  private val crmId = Uuid.parse("11111111-1111-1111-1111-111111111113")
+  // 2026-12-28 人裁 erp/crm 剔除：fake-seam 桩换种子真实两应用（lab-management …111 /
+  // saas-console …114），修改目标与「其他行不动」对照随之换锚。
+  private val labId = Uuid.parse("11111111-1111-1111-1111-111111111111")
+  private val consoleId = Uuid.parse("11111111-1111-1111-1111-111111111114")
 
   private fun client(
       id: Uuid,
@@ -50,8 +52,8 @@ class AdminClientsViewModelTest {
       AdminClientsListClients200Response(
           items =
               listOf(
-                  client(erpId, "erp", "企业资源计划系统"),
-                  client(crmId, "crm", "客户关系管理系统"),
+                  client(labId, "lab-management", "建筑工程实验室管理系统"),
+                  client(consoleId, "saas-console", "SaaS 控制台"),
               ),
           page = 1,
           pageSize = 20,
@@ -81,7 +83,11 @@ class AdminClientsViewModelTest {
 
     assertTrue(ok, "nil 全量拉取（Q1：分页 0-indexed，传 nil）")
     assertTrue(listCalled)
-    assertEquals(listOf("erp", "crm"), vm.clients.value.map { it.clientId }, "列表全量渲染（AC-1）")
+    assertEquals(
+        listOf("lab-management", "saas-console"),
+        vm.clients.value.map { it.clientId },
+        "列表全量渲染（AC-1）",
+    )
     assertEquals(AdminClientsViewModel.Phase.Idle, vm.phase.value)
   }
 
@@ -202,7 +208,7 @@ class AdminClientsViewModelTest {
   @Fn(["M04.F01"])
   fun `update replaces row in place`() = runBlocking {
     var received: Pair<String, UpdateOAuthClientRequest>? = null
-    val renamed = client(erpId, "erp", "ERP（改名后）")
+    val renamed = client(labId, "lab-management", "建筑工程实验室管理系统（改名后）")
     val vm =
         AdminClientsViewModel(
             AdminClientsViewModel.Seams(
@@ -216,19 +222,19 @@ class AdminClientsViewModelTest {
         )
     vm.load()
 
-    val ok = vm.update("erp", UpdateOAuthClientRequest(clientName = "ERP（改名后）"))
+    val ok = vm.update("lab-management", UpdateOAuthClientRequest(clientName = "建筑工程实验室管理系统（改名后）"))
 
     assertTrue(ok)
-    assertEquals("erp", received?.first)
-    assertEquals("ERP（改名后）", received?.second?.clientName)
+    assertEquals("lab-management", received?.first)
+    assertEquals("建筑工程实验室管理系统（改名后）", received?.second?.clientName)
     assertEquals(
-        "ERP（改名后）",
-        vm.clients.value.first { it.clientId == "erp" }.clientName,
+        "建筑工程实验室管理系统（改名后）",
+        vm.clients.value.first { it.clientId == "lab-management" }.clientName,
         "update 成功原位替换行（AC-3）",
     )
     assertEquals(
-        "客户关系管理系统",
-        vm.clients.value.first { it.clientId == "crm" }.clientName,
+        "SaaS 控制台",
+        vm.clients.value.first { it.clientId == "saas-console" }.clientName,
         "其他行不动",
     )
     assertEquals(2, vm.clients.value.size, "列表长度不变（原位替换非重拉）")
@@ -245,13 +251,13 @@ class AdminClientsViewModelTest {
                 getClient = unusedClientSeam(),
                 updateClient = { _, _ ->
                   if (reject) throw AuthError.Server("请求失败（HTTP 500）")
-                  client(erpId, "erp", "ERP（改名后）")
+                  client(labId, "lab-management", "建筑工程实验室管理系统（改名后）")
                 },
             )
         )
     vm.load()
 
-    val ok = vm.update("erp", UpdateOAuthClientRequest(clientName = "ERP（改名后）"))
+    val ok = vm.update("lab-management", UpdateOAuthClientRequest(clientName = "建筑工程实验室管理系统（改名后）"))
 
     assertFalse(ok)
     assertEquals(
@@ -260,15 +266,19 @@ class AdminClientsViewModelTest {
         "红字带 HTTP 码（AC-5）",
     )
     assertEquals(
-        "企业资源计划系统",
-        vm.clients.value.first { it.clientId == "erp" }.clientName,
+        "建筑工程实验室管理系统",
+        vm.clients.value.first { it.clientId == "lab-management" }.clientName,
         "失败行不动（AC-5）",
     )
 
     reject = false
-    val retry = vm.update("erp", UpdateOAuthClientRequest(clientName = "ERP（改名后）"))
+    val retry =
+        vm.update("lab-management", UpdateOAuthClientRequest(clientName = "建筑工程实验室管理系统（改名后）"))
     assertTrue(retry)
-    assertEquals("ERP（改名后）", vm.clients.value.first { it.clientId == "erp" }.clientName)
+    assertEquals(
+        "建筑工程实验室管理系统（改名后）",
+        vm.clients.value.first { it.clientId == "lab-management" }.clientName,
+    )
   }
 
   @Test
@@ -285,11 +295,11 @@ class AdminClientsViewModelTest {
         )
     vm.load()
 
-    val ok = vm.delete("erp")
+    val ok = vm.delete("lab-management")
 
     assertTrue(ok)
-    assertEquals("erp", deleted, "delete 缝收到 clientId（AC-4）")
-    assertEquals(listOf("crm"), vm.clients.value.map { it.clientId }, "删除后原位移除（AC-4）")
+    assertEquals("lab-management", deleted, "delete 缝收到 clientId（AC-4）")
+    assertEquals(listOf("saas-console"), vm.clients.value.map { it.clientId }, "删除后原位移除（AC-4）")
     assertEquals(1, vm.clients.value.size, "其他行完整保留")
   }
 
@@ -307,7 +317,7 @@ class AdminClientsViewModelTest {
         )
     vm.load()
 
-    val ok = vm.delete("erp")
+    val ok = vm.delete("lab-management")
 
     assertFalse(ok)
     assertEquals(
@@ -315,12 +325,16 @@ class AdminClientsViewModelTest {
         (vm.phase.value as AdminClientsViewModel.Phase.Failed).message,
         "红字带 HTTP 码（AC-5）",
     )
-    assertEquals(listOf("erp", "crm"), vm.clients.value.map { it.clientId }, "失败行不动（AC-5）")
+    assertEquals(
+        listOf("lab-management", "saas-console"),
+        vm.clients.value.map { it.clientId },
+        "失败行不动（AC-5）",
+    )
 
     reject = false
-    val retry = vm.delete("erp")
+    val retry = vm.delete("lab-management")
     assertTrue(retry, "同一 VM 可直接重试（AC-5）")
-    assertEquals(listOf("crm"), vm.clients.value.map { it.clientId })
+    assertEquals(listOf("saas-console"), vm.clients.value.map { it.clientId })
   }
 
   @Test
@@ -328,7 +342,7 @@ class AdminClientsViewModelTest {
   fun `setStatus disable replaces row in place without reload`() = runBlocking {
     var listCalls = 0
     var received: Pair<String, Int>? = null
-    val disabled = client(erpId, "erp", "企业资源计划系统", status = 0)
+    val disabled = client(labId, "lab-management", "建筑工程实验室管理系统", status = 0)
     val vm =
         AdminClientsViewModel(
             AdminClientsViewModel.Seams(
@@ -345,14 +359,14 @@ class AdminClientsViewModelTest {
         )
     vm.load()
 
-    val ok = vm.setStatus("erp", 0)
+    val ok = vm.setStatus("lab-management", 0)
 
     assertTrue(ok, "停用成功（AC-1）")
-    assertEquals("erp", received?.first, "status 缝寻址 clientId 字符串（Q1：非 UUID）")
+    assertEquals("lab-management", received?.first, "status 缝寻址 clientId 字符串（Q1：非 UUID）")
     assertEquals(0, received?.second, "停用传 status=0")
     assertEquals(
         0,
-        vm.clients.value.first { it.clientId == "erp" }.status,
+        vm.clients.value.first { it.clientId == "lab-management" }.status,
         "成功原位替换行（AC-3）",
     )
     assertEquals(2, vm.clients.value.size, "列表长度不变（原位替换非重拉）")
@@ -363,7 +377,7 @@ class AdminClientsViewModelTest {
   @Fn(["M04.F02"])
   fun `setStatus enable passes one and replaces row`() = runBlocking {
     var receivedStatus: Int? = null
-    val enabled = client(erpId, "erp", "企业资源计划系统", status = 1)
+    val enabled = client(labId, "lab-management", "建筑工程实验室管理系统", status = 1)
     val vm =
         AdminClientsViewModel(
             AdminClientsViewModel.Seams(
@@ -377,11 +391,11 @@ class AdminClientsViewModelTest {
         )
     vm.load()
 
-    val ok = vm.setStatus("erp", 1)
+    val ok = vm.setStatus("lab-management", 1)
 
     assertTrue(ok, "启用成功（AC-1：启用直通）")
     assertEquals(1, receivedStatus, "启用传 status=1")
-    assertEquals(1, vm.clients.value.first { it.clientId == "erp" }.status, "行随返回体刷新")
+    assertEquals(1, vm.clients.value.first { it.clientId == "lab-management" }.status, "行随返回体刷新")
   }
 
   @Test
@@ -395,13 +409,13 @@ class AdminClientsViewModelTest {
                 getClient = unusedClientSeam(),
                 setClientStatus = { _, _ ->
                   if (reject) throw AuthError.Server("请求失败（HTTP 404）")
-                  client(erpId, "erp", "企业资源计划系统", status = 0)
+                  client(labId, "lab-management", "建筑工程实验室管理系统", status = 0)
                 },
             )
         )
     vm.load()
 
-    val ok = vm.setStatus("erp", 0)
+    val ok = vm.setStatus("lab-management", 0)
 
     assertFalse(ok, "404 = 失败（AC-4）")
     assertEquals(
@@ -409,11 +423,15 @@ class AdminClientsViewModelTest {
         (vm.phase.value as AdminClientsViewModel.Phase.Failed).message,
         "红字带 HTTP 码（AC-4）",
     )
-    assertEquals(1, vm.clients.value.first { it.clientId == "erp" }.status, "失败行不动（AC-4）")
+    assertEquals(
+        1,
+        vm.clients.value.first { it.clientId == "lab-management" }.status,
+        "失败行不动（AC-4）",
+    )
 
     reject = false
-    val retry = vm.setStatus("erp", 0)
+    val retry = vm.setStatus("lab-management", 0)
     assertTrue(retry, "同一 VM 可直接重试（AC-4）")
-    assertEquals(0, vm.clients.value.first { it.clientId == "erp" }.status)
+    assertEquals(0, vm.clients.value.first { it.clientId == "lab-management" }.status)
   }
 }
